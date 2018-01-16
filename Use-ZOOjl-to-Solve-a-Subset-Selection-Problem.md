@@ -49,9 +49,9 @@ plt[:plot](history)
 plt[:savefig]("figure.pdf")
 ```
 
-An extra parameter `alogrithm="pposs"` should be specified in the definition of the `Parameter` object
+An extra parameter `alogrithm="pposs"` should be specified in the definition of the `Parameter` object.
 
-Type the following command
+Finally, type the following command
 
 ```
 $ ./julia -p 4 /path/to/your/directory/ZOOjl/examples/pposs_client.jl
