@@ -7,5 +7,5 @@ This documentation intends to explain what ZOOjl can do and how to use it.
 
 Table of Content
 
-- [What is zeroth-order/derivative-free optimization]()
-- [Tutorial of ZOOjl]()
+- [What is zeroth-order/derivative-free optimization](https://github.com/eyounx/ZOOjl/wiki/Derivative-Free-Optimization)
+- [Tutorial of ZOOjl](https://github.com/eyounx/ZOOjl/wiki/Tutorial-of-ZOOjl)
