@@ -6,7 +6,7 @@
 
    ## A Generic Process to Use ZOOjl
 
-   The Generic process to use ZOOjl contains four steps:
+   The Generic process to use ZOOjl contains five steps:
 
    1. Start the control server
    2. Start the evaluation servers
@@ -18,56 +18,56 @@
       - Run client code
    5. Shut down evaluation servers and the control server
 
-   The step 1 and the step 2 can be omitted if the servers have been started. Commonly the step 4 is executed several times for different tasks The step 5 could be executed only when users do not want to run client code any more.
+   The step 1 and the step 2 can be omitted if the servers have been started. Commonly the step 4 is executed several times for different tasks. The step 5 could be executed only when users do not want to run client code any more.
 
    ## Details of the Generic Process
 
    ### Start the control server
 
-   The api of starting a control server is povided in `servers/server_api/control_server.py`. It can specifiy the ip address automatically and users should provide four ports.
+   The API of starting a control server is povided in `servers/server_api/control_server.py`. It can specifiy the ip address automatically. Users should provide four ports to start a control server.
 
-   > servers/server_example/control_server_example.py:
+   > servers/start_server/start_control_server.py:
 
    ```python
    import os
    import sys
    sys.path.insert(0, os.path.abspath('../server_api'))
 
-   from control_server import run_control_server
+   from control_server import start_control_server
 
 
    if __name__ == "__main__":
        # users should provide four ports occupied by the control server
-       run_control_server([20000, 20001, 20002, 20003])
+       start_control_server([20000, 20001, 20002, 20003])
    ```
 
    ### Start the evaluation servers
 
-   A configuration text should be provided for running evaluation servers.
+   A configuration text should be provided for starting evaluation servers.
 
-   > servers/server_example/configuration.txt
+   > servers/start_server/configuration.txt
 
    ```
-   /path/to/your/directory/ZOOjl/servers/python_server/
+   /path/to/your/directory/ZOOjl/servers/start_server/
    192.168.1.105:20000
    10 60003 600020
    ```
 
-   The first line indicates the root directory of  your evaluation servers. The objective function should be located in this directory. The second line means control_server_ip:first_port. (first_port is the first port occupied by the control server) The third line states we want to start 2 evaluation servers by choosing 2 available ports from 60003 to 60020.
+   The first line indicates the root directory of your evaluation servers. The objective function should be located in this directory. The second line means control_server_ip:first_port. (first_port is the first port occupied by the control server). The third line states we want to start 10 evaluation servers by choosing 10 available ports from 60003 to 60020.
 
-   The api of starting evaluation servers is provided in 	`servers/server_api/evaluation_server.py`. It can specifiy the ip address automatically.
+   The API of starting evaluation servers is provided in `servers/server_api/evaluation_server.py`. It can specifiy the ip address automatically.
 
-   > servers/server_example/evaluation_server_example.py
+   > servers/start_server/start_evaluation_server.py
 
    ```python
    import os
    import sys
    sys.path.insert(0, os.path.abspath('../server_api'))
 
-   from evaluation_server import run_evaluation_server
+   from evaluation_server import start_evaluation_server
 
    if __name__ == "__main__":
-       run_evaluation_server("configuration.txt")
+       start_evaluation_server("configuration.txt")
    ```
 
    ### Define the objective function
@@ -136,8 +136,6 @@
           control_server_port=[20001, 20002, 20003], objective_file="fx.py", func="sphere")
       ```
 
-      ​
-
    3. Use `zoo_min` to optimize
 
       ```julia
@@ -156,6 +154,6 @@
 
    5. Shut down evaluation servers and the control server
 
-      The evaluation servers should be shut down by the control server. Otherwise, following tasks will receive the ip:port of the invalid evaluation server. A simple process to shut down evaluation servers is listed here.
+      The evaluation servers should be shut down by the control server. Otherwise, later tasks will receive the ip:port of the invalid evaluation server. A simple process to shut down evaluation servers is listed here.
 
       <table border=0><tr><td width="700px"><img src="https://github.com/eyounx/ZOOjl/blob/dev/img/control_server.png"/></td></tr></table>
