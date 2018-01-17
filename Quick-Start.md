@@ -1,4 +1,4 @@
-ZOOjl provides distributed Zeroth-Order Optimization with the help of the Julia language for Python described functions. Two  zeroth-order optimization method s are implemented in release 0.1, respectively are Asynchronous Sequential Racos  (ASRacos) and parallel pareto optimization method  for subset selection (PPOSS, IJCAI'16)
+ZOOjl provides distributed Zeroth-Order Optimization with the help of the Julia language for Python described functions. Two zeroth-order optimization methods are implemented in release 0.1, respectively are Asynchronous Sequential Racos (ASRacos) method and Parallel Pareto Optimization for Subset Selection (PPOSS, IJCAI'16) method.
 
 Zeroth-order optimization (a.k.a. derivative-free optimization/black-box optimization) does not rely on the gradient of the objective function, but instead, learns from samples of the search space. It is suitable for optimizing functions that are nondifferentiable, with many local minima, or even unknown but only testable.
 
@@ -16,7 +16,7 @@ This will download ZOOjl and all of its dependencies.
 
 ## A Quick Example
 
-We will demonstrate ZOOjl by using it to optimize the Ackley function.
+We will demonstrate ZOOjl by using it to optimize Ackley function.
 
 Ackley function is a classical function with many local minima. In 2-dimension, it looks like (from wikipedia)
 
@@ -34,48 +34,48 @@ def ackley(solution):
     return value	
 ```
 
-Then, run the control server example by providing four ports.  (Apis of the python servers are povided in `servers/server_api/`, specific examples can be found in `servers/server_example/`. )
+Then, start the control server by providing four ports. (APIs of the servers are provided in `servers/server_api/`, files to start servers can be found in `servers/start_server/`.)
 
->  servers/server_example/control_server_example.py:
+>  servers/start_server/start_control_server.py:
 
 ```python
 import os
 import sys
 sys.path.insert(0, os.path.abspath('../server_api'))
 
-from control_server import run_control_server
+from control_server import start_control_server
 
 
 if __name__ == "__main__":
     # users should provide four ports occupied by the control server
-    run_control_server([20000, 20001, 20002, 20003])
+    start_control_server([20000, 20001, 20002, 20003])
 ```
 
-A configuration text should be provided for running evaluation servers.
+A configuration text should be provided for starting evaluation servers.
 
-> servers/server_example/configuration.txt
+> servers/start_server/configuration.txt
 
 ```
-/path/to/your/directory/ZOOjl/servers/python_server/
+/path/to/your/directory/ZOOjl/servers/start_server/
 192.168.1.105:20000
 10 60003 600020
 ```
 
-The first line indicates the root directory of  your evaluation servers. The objective function should be located in this directory. The second line means control_server_ip:first_port. (first_port is the first port occupied by the control server) The third line states we want to start 2 evaluation servers by choosing 2 available ports from 60003 to 60020.
+The first line indicates the root directory of  your evaluation servers. The objective function should be located in this directory. The second line means control_server_ip:first_port. (first_port is the first port occupied by the control server) The third line states we want to start 2 evaluation servers by choosing 10 available ports from 60003 to 60020.
 
 Then, we can start the evaluation servers easily. 
 
->  servers/server_example/evaluation_server_example.py
+>  servers/start_server/start_evaluation_server.py
 
 ```python
 import os
 import sys
 sys.path.insert(0, os.path.abspath('../server_api'))
 
-from evaluation_server import run_evaluation_server
+from evaluation_server import start_evaluation_server
 
 if __name__ == "__main__":
-    run_evaluation_server("configuration.txt")
+    start_evaluation_server("configuration.txt")
 ```
 
 Finally, use ZOOjl to optimize a 100-dimension Ackley function 
