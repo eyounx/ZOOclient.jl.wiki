@@ -2,13 +2,12 @@ Subset selection that selects a few variables from a large set is a fundamental 
 
 Sparse regression can be expressed as a subset selection problem. For sparse regression, the objective is to learn a linear classifier _w_ minimzing the mean squared error, while the number of non-zero elements of _w_ should be not larger than _k_, which is a sparsity requirement. The objective function can be write as    ```min_w mse(w)   s.t.  ||w||_0 <= k```
 
-The process to start the control server and evaluation servers are omitted in this example. We define a sparse regression problem in `servers/run_server/sparse_mse.py` and use the data set sonar to test the performance.  The objective function can be written as
+The process to start the control server and evaluation servers are omitted in this example. We define a sparse regression problem in `servers/start_server/sparse_mse.py` and use the data set `sonar` to test the performance.  The objective function can be written as
 
 ```python
 def target_func(solution):
     return [mse.loss(solution), mse.constraint(solution)]
 ```
-
 Notice that in PPOSS example, the objective funtion should return a list having two elements.
 
 Then, use ZOOjl to optimize this function
@@ -59,11 +58,11 @@ $ ./julia -p 4 /path/to/your/directory/ZOOjl/examples/pposs_client.jl
 
 For a few seconds, the optimization is done and we will get the result.
 
-<table border=0><tr><td width="700px"><img src="https://github.com/eyounx/ZOOjl/blob/dev/img/sparse_mse_result.png"/></td></tr></table>
+<table border=0><tr><td width="700px"><img src="https://github.com/eyounx/ZOOjl/blob/master/img/sparse_mse_result.png"/></td></tr></table>
 
 Visualized optimization progress looks like:
 
-<table border=0><tr><td width="400px"><img src="https://github.com/eyounx/ZOOjl/blob/dev/img/sparse_mse.png"/></td></tr></table>
+<table border=0><tr><td width="400px"><img src="https://github.com/eyounx/ZOOjl/blob/master/img/sparse_mse.png"/></td></tr></table>
 
 ​			
 ​		
