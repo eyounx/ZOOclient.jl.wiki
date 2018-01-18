@@ -12,7 +12,7 @@ Notice that in PPOSS example, the objective funtion should return a list having 
 
 Then, use ZOOjl to optimize this function
 
-> examples/pposs_client.jl
+>julia_client/pposs_client.jl
 
 ```julia
 using ZOOjl
@@ -53,7 +53,7 @@ An extra parameter `alogrithm="pposs"` should be specified in the definition of 
 Finally, type the following command
 
 ```
-$ ./julia -p 4 /path/to/your/directory/ZOOjl/examples/pposs_client.jl
+$ ./julia -p 4 /path/to/your/directory/ZOOjl/julia_client/pposs_client.jl
 ```
 
 For a few seconds, the optimization is done and we will get the result.
