@@ -24,14 +24,14 @@
 
    ### Start the control server
 
-   The API of starting a control server is povided in `servers/server_api/control_server.py`. It can specifiy the ip address automatically. Users should provide four ports to start a control server.
+   The API of starting a control server is povided in `python_server/server_api/control_server.py`. It can specifiy the ip address automatically. Users should provide four ports to start a control server.
 
-   > servers/start_server/start_control_server.py:
+   > python_server/start_control_server.py:
 
    ```python
    import os
    import sys
-   sys.path.insert(0, os.path.abspath('../server_api'))
+   sys.path.insert(0, os.path.abspath('./server_api'))
 
    from control_server import start_control_server
 
@@ -45,24 +45,24 @@
 
    A configuration text should be provided for starting evaluation servers.
 
-   > servers/start_server/configuration.txt
+   > python_server/configuration.txt
 
    ```
-   /path/to/your/directory/ZOOjl/servers/start_server/
+   /path/to/your/directory/ZOOjl/objective_function/
    192.168.1.105:20000
    10 60003 600020
    ```
 
-   The first line indicates the root directory of your evaluation servers. The objective function should be located in this directory. The second line means control_server_ip:first_port. (first_port is the first port occupied by the control server). The third line states we want to start 10 evaluation servers by choosing 10 available ports from 60003 to 60020.
+   The first line indicates the root directory  your evaluation servers working under. The objective function should be located in this directory. The second line means control_server_ip:first_port (first_port is the first port occupied by the control server). The third line states we want to start 2 evaluation servers by choosing 2 available ports from 60003 to 60020.
 
-   The API of starting evaluation servers is provided in `servers/server_api/evaluation_server.py`. It can specifiy the ip address automatically.
+   The API of starting evaluation servers is provided in `python_server/server_api/evaluation_server.py`. It can specifiy the ip address automatically.
 
-   > servers/start_server/start_evaluation_server.py
+   > python_server/start_evaluation_server.py
 
    ```python
    import os
    import sys
-   sys.path.insert(0, os.path.abspath('../server_api'))
+   sys.path.insert(0, os.path.abspath('./server_api'))
 
    from evaluation_server import start_evaluation_server
 
