@@ -89,7 +89,7 @@ obj = Objective(mydim)
 # control_server_ip_port: the ip:port of the control server
 # objective_file: the objective funtion is defined in this file
 # func: the name of the objective function
-par = Parameter(budget=10000, evaluation_server_num=2, control_server_ip="192.168.1.105:20000",
+par = Parameter(budget=10000, evaluation_server_num=2, control_server_ip_port="192.168.1.105:20000",
     objective_file="fx.py", func="ackley")
 
 # perform optimization
