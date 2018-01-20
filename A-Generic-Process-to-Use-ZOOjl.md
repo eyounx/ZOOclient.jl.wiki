@@ -121,7 +121,7 @@
       # control_server_port: the port occupied by the control server
       # objective_file: the objective funtion is defined in this file
       # func: the name of the objective function
-      par = Parameter(budget=10000, evaluation_server_num=2, control_server_ip="192.168.1.105",
+      par = Parameter(budget=10000, evaluation_server_num=10, control_server_ip="192.168.1.105",
           control_server_port=20000, objective_file="fx.py", func="sphere")
       ```
 
