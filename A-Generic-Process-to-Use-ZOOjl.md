@@ -26,7 +26,7 @@
 
    Users can run `python_server/control_server.py` to start the control server. It can specifiy the ip address automatically. A port should be provided to start the control server.
 
-   > python_server/start_control_server.py:
+   > python_server/control_server.py:
 
    ```python
    if __name__ == "__main__":
