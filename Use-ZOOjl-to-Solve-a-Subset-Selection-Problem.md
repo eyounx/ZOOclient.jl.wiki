@@ -31,11 +31,11 @@ obj = Objective(mydim)
 # budget:  the number of calls to the objective function
 # evalueation_server_num: the number of evaluation servers
 # control_server_ip: the ip address of the control server
-# control_server_port: the last three ports of the four ports occupied by the control server
+# control_server_port: the port occupied by the control server
 # objective_file: the objective funtion is defined in this file
 # func: the name of the objective function
 par = Parameter(algorithm="pposs", budget=1000, evaluation_server_num=2, control_server_ip="192.168.1.105",
-    control_server_port=[20001, 20002, 20003], objective_file="sparse_mse.py", func="target_func")
+    control_server_port=20000, objective_file="sparse_mse.py", func="target_func")
 
 # perform optimization
 sol = zoo_min(obj, par)
