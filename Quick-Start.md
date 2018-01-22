@@ -1,6 +1,10 @@
-ZOOjl provides distributed Zeroth-Order Optimization with the help of the Julia language for Python described functions. Two zeroth-order optimization methods are implemented in release 0.1, respectively are Asynchronous Sequential Racos (ASRacos) method and Parallel Pareto Optimization for Subset Selection (PPOSS, IJCAI'16) method.
+ZOOjl is the distributed version of [ZOOpt](https://github.com/eyounx/ZOOpt). In order to improve the efficiency of handling distributed computing, we use Julia language to code the client end for its high efficiency and Python-like features. Meanwhile, the servers are still coded in Python. Therefore, users programs their objective function in Python as usual, and only need to change a few lines of the client Julia codes (just as easy to understand as Python). 
 
-Zeroth-order optimization (a.k.a. derivative-free optimization/black-box optimization) does not rely on the gradient of the objective function, but instead, learns from samples of the search space. It is suitable for optimizing functions that are nondifferentiable, with many local minima, or even unknown but only testable.
+Two  zeroth-order optimization methods are implemented in ZOOjl release 0.1, respectively are Asynchronous Sequential RACOS  (ASRacos) method and parallel pareto optimization for subset selection method (PPOSS, IJCAI'16)
+
+**Documents:** [Wiki of ZOOjl]()
+
+**Single-thread version:** [ZOOpt](https://github.com/eyounx/ZOOpt)
 
 ## Installation
 
@@ -34,17 +38,16 @@ def ackley(solution):
     return value	
 ```
 
-Then, start the control server by providing a port.
+Then, run the control server by providing a port.  
 
->  python_server/control_server.py:
+> python_server/control_server.py:
 
 ```python
-if __name__ == "__main__":
-    # users should provide a port occupied by the control server
-    start_control_server(20000)
+# users should provide the port occupied by the control server
+start_control_server(20000)
 ```
 
-A configuration file should be provided for starting evaluation servers.
+A configuration text should be provided for starting evaluation servers.
 
 > python_server/evaluation_server.cfg
 
@@ -60,11 +63,10 @@ The first line indicates the root directory  your julia client and evaluation se
 
 Then, we can start the evaluation servers easily. 
 
->  python_server/evaluation_server.py
+> python_server/evaluation_server.py
 
 ```python
-if __name__ == "__main__":
-    start_evaluation_server("evaluation_server.cfg")
+start_evaluation_server("evaluation_server.cfg")
 ```
 
 Finally, use ZOOjl to optimize a 100-dimension Ackley function 
@@ -83,14 +85,13 @@ mydim = Dimension(dim_size, dim_regs, dim_tys)
 # define an Objective object
 obj = Objective(mydim)
 
-# define a Parameter Object, the six parameters are indispensable.
+# define a Parameter Object, the five parameters are indispensable.
 # budget:  the number of calls to the objective function
-# evalueation_server_num: the number of evaluation servers
+# evalueation_server_num: the number of evaluation servers user requires
 # control_server_ip_port: the ip:port of the control server
 # objective_file: the objective funtion is defined in this file
 # func: the name of the objective function
-par = Parameter(budget=10000, evaluation_server_num=2, control_server_ip_port="192.168.1.105:20000",
-    objective_file="fx.py", func="ackley")
+par = Parameter(budget=10000, evaluation_server_num=10, control_server_ip_port="192.168.1.105:20000", objective_file="fx.py", func="ackley")
 
 # perform optimization
 sol = zoo_min(obj, par)
@@ -119,6 +120,12 @@ Visualized optimization progress looks like:
 
 <table border=0><tr><td width="400px"><img src="https://github.com/eyounx/ZOOjl/blob/master/img/figure.png"/></td></tr></table>
 
-​			
-​		
-​	
+## Release 0.1
+
+- Include the asynchronous version of the general optimization method Sequential RACOS (AAAI'17)
+
+- Include the Parallel Pareto Optimization for Subset Selection  method (PPOSS, IJCAI'16)
+
+  ​			
+  ​		
+  ​	
