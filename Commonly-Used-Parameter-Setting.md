@@ -1,5 +1,3 @@
-# Commonly Used Parameter Setting
-
 The type `Parameter` defines all parameters used in the optimization algorithms. Commonly, five parameters are needed to be manually determined by users. Respectively are `budget`, `evaluation_server_num`, `control_server_ip_port`, `objective_file` and `func`.
 
 ```julia
