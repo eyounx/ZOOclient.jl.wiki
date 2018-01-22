@@ -42,7 +42,4 @@ objective_file="sparse_mse.py", func="target_func")
    ```julia
    par = Parameter(..., output_file="log.txt", ...)
    ```
-
-   ​
-
    If  `output_file` is set, ZOOjl will output the the best solution's value every 10 seconds to this file. If `show_x` is true, best solution's x is also be output.
