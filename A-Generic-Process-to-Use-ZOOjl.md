@@ -30,7 +30,7 @@
 
    ```python
    if __name__ == "__main__":
-       # users should provide a port occupied by the control server
+       # users should provide the port occupied by the control server
        start_control_server(20000)
    ```
 
@@ -142,6 +142,6 @@
 
    5. Shut down evaluation servers and the control server
 
-      The control server process can interact with users. The evaluation servers should be shut down by the control server. Otherwise, later tasks will receive the ip:port of the invalid evaluation server. A simple process to shut down servers is listed here.
+      The control server process can interact with users. The evaluation servers should be shut down by the control server. Otherwise, later tasks will receive the ip:ports of invalid evaluation servers. A simple process to shut down servers is listed here.
 
       <table border=0><tr><td width="700px"><img src="https://github.com/eyounx/ZOOjl/blob/master/img/control_server.png"/></td></tr></table>
