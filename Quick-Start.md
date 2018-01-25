@@ -38,7 +38,7 @@ def ackley(solution):
     return value	
 ```
 
-Then, provide a port for the control server and run `control_server.py`.  
+Then, run `control_server.py` after providing a port, which is occupied by the control server. 
 
 > python_server/control_server.py:
 
@@ -66,13 +66,13 @@ ending port = 60020
 
 `shared fold` indicates the root directory  your julia client and evaluation servers work under. The objective function should be defined under this directory. `constrol server's ip_port` means the address of the control server. The last three lines state we want to start 10 evaluation processes by choosing 10 available ports from 60003 to 60020.
 
-Then, we can start the evaluation servers easily. 
-
 > python_server/evaluation_server.py
 
 ```python
 start_evaluation_server("evaluation_server.cfg")
 ```
+
+Then, we can start the evaluation servers easily. 
 
 ```
 $ python python_server/evaluation_server.py
@@ -80,7 +80,7 @@ $ python python_server/evaluation_server.py
 
 Finally, use ZOOjl to optimize a 100-dimension Ackley function 
 
-> julia_client/asracos_client.jl
+> julia_client/client.jl
 
 ```julia
 using ZOOjl
@@ -116,7 +116,7 @@ plt[:savefig]("figure.png")
 To run this example, type the following command
 
 ```
-$ ./julia -p 4 /path/to/your/directory/ZOOjl/julia_client/asracos_client.jl
+$ ./julia -p 4 /path/to/your/directory/ZOOjl/julia_client/client.jl
 ```
 
 Starting with `julia -p n` provides `n` worker processes on the local machine. Generally it makes sense for `n` to equal the number of CPU cores on the machine.
@@ -132,5 +132,4 @@ Visualized optimization progress looks like:
 ## Release 0.1
 
 - Include the asynchronous version of the general optimization method Sequential RACOS (AAAI'17)
-
 - Include the Parallel Pareto Optimization for Subset Selection  method (PPOSS, IJCAI'16)
