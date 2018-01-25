@@ -11,10 +11,10 @@ objective_file="fx.py", func="ackley")
 - `objective_file` is the file containing the objective funtion.
 - `func` is the name of the objective function
 
-The default algorithm used in ZOOjl is `ASRacos` (Asynchronous Sequential Racos). To use `PPOSS` method(Parallel Pareto Optimization for Subset Selection, IJCAI'16), the other method implemented in ZOOjl, the parameter`algorithm="pposs"` is needed.
+The default algorithm used in ZOOjl is `ASRacos` (Asynchronous Sequential Racos). To use `PPOSS` method(Parallel Pareto Optimization for Subset Selection, IJCAI'16), the other method implemented in ZOOjl, the parameter`constraint="constraint_function_name"` is needed and the constraint function should be defined in `objective_file` as well.
 
 ```julia
-par = Parameter(algorithm="pposs", budget=10000, evaluation_server_num=10, control_server_ip_port="192.168.1.105:20000", 
+par = Parameter(budget=10000, evaluation_server_num=10, control_server_ip_port="192.168.1.105:20000", 
 objective_file="sparse_mse.py", func="target_func")
 ```
 
@@ -42,4 +42,5 @@ objective_file="sparse_mse.py", func="target_func")
    ```julia
    par = Parameter(..., output_file="log.txt", ...)
    ```
+
    If  `output_file` is set, ZOOjl will output the the best solution's value every 10 seconds to this file. If `show_x` is true, best solution's x is also be output.
