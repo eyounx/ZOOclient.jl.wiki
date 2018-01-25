@@ -2,17 +2,24 @@ Subset selection that selects a few variables from a large set is a fundamental 
 
 Sparse regression can be expressed as a subset selection problem. For sparse regression, the objective is to learn a linear classifier _w_ minimzing the mean squared error, while the number of non-zero elements of _w_ should be not larger than _k_, which is a sparsity requirement. The objective function can be write as    ```min_w mse(w)   s.t.  ||w||_0 <= k```
 
-The process to start the control server and evaluation servers are omitted in this example. We define a sparse regression problem in `python_server/objective_function/sparse_mse.py` and use the data set `sonar` to test the performance.  The objective function can be written as
+The process to start the control server and evaluation servers are omitted in this example. We define a sparse regression problem in `/objective_function/sparse_mse.py` and use the data set `sonar` to test the performance.  Notice that in PPOSS example, users should define the objective funtion together with the constraint function.
 
 ```python
-def target_func(solution):
-    return [mse.loss(solution), mse.constraint(solution)]
+mse = SparseMSE('objective_function/data/sonar.arff')
+mse.set_sparsity(8)
+
+def loss(solution):
+    return mse.loss(solution)
+
+def constraint(solution):
+    return mse.constraint(solution)
 ```
-Notice that in PPOSS example, the objective funtion should return a list having two elements.
 
-Then, use ZOOjl to optimize this function
 
->julia_client/pposs_client.jl
+
+Then, use ZOOjl to optimize
+
+> julia_client/subset_selection.jl
 
 ```julia
 using ZOOjl
@@ -27,14 +34,14 @@ mydim = Dimension(dim_size, dim_regs, dim_tys)
 obj = Objective(mydim)
 
 # define a Parameter Object
-# algorithm: 'pposs' or 'asracos', 'asracos' by default
 # budget:  the number of calls to the objective function
 # evalueation_server_num: the number of evaluation servers
 # control_server_ip_port: the ip:port of the control server
 # objective_file: the objective funtion is defined in this file
 # func: the name of the objective function
-par = Parameter(algorithm="pposs", budget=1000, evaluation_server_num=2, control_server_ip_port="192.168.1.105:20000", 
-    objective_file="sparse_mse.py", func="target_func")
+# constraint: the name of the constraint function
+par = Parameter(budget=1000, evaluation_server_num=2, control_server_ip_port="192.168.1.105:20000", 
+    objective_file="sparse_mse.py", func="loss", constraint="constraint")
 
 # perform optimization
 sol = zoo_min(obj, par)
@@ -47,7 +54,7 @@ plt[:plot](history)
 plt[:savefig]("figure.pdf")
 ```
 
-An extra parameter `alogrithm="pposs"` should be set in the definition of the `Parameter` object.
+An extra parameter `constraint="constraint_function_name"` should be set in the definition of the `Parameter` object.
 
 Finally, type the following command
 
@@ -63,10 +70,5 @@ Visualized optimization progress looks like:
 
 <table border=0><tr><td width="400px"><img src="https://github.com/eyounx/ZOOjl/blob/master/img/sparse_mse.png"/></td></tr></table>
 
-​			
-​		
-​	
 
-​			
-​		
 ​	
