@@ -20,7 +20,7 @@
 
 The step 1 and the step 2 can be omitted if the servers have been started. Commonly the step 4 is executed several times for different tasks. The step 5 could be executed only when users do not want to run client code any more.
 
-Users operate step 1, 2 and 5 on general servers and step 3 and 4 for specific tasks.
+Users carry out step 1, 2 and 5 on general servers and step 3 and 4 for specific tasks.
 
 ## Details of the Generic Process
 
