@@ -1,14 +1,30 @@
-# Welcome to ZOOjl
-ZOOjl is a distributed version of [ZOOpt](https://github.com/eyounx/ZOOpt) for **_zeroth-order optimization_**. More about **_Zeroth-order optimization_** can be found https://github.com/eyounx/ZOOpt/wiki/Derivative-Free-Optimization.
+# ZOOclient
 
-This documentation intends to explain how to use ZOOjl to perform large-scale optimization through utilizing many cores/computers.
+[![license](https://img.shields.io/github/license/mashape/apistatus.svg?maxAge=2592000)](https://github.com/eyounx/ZOOjl/blob/master/LICENSE)
 
-Table of Content
+ZOOclient is the client part of Distributed [ZOOpt](https://github.com/eyounx/ZOOpt). In order to improve the efficiency of handling distributed computing, we use Julia language to code the client end for its high efficiency and Python-like features. Meanwhile, the servers are still coded in Python. Therefore, users programs their objective function in Python as usual, and only need to change a few lines of the client Julia codes (just as easy to understand as Python). 
 
-[Quick Start](https://github.com/eyounx/ZOOjl/wiki/Quick-Start)
+Two  zeroth-order optimization methods are implemented in ZOOclient release 0.1, respectively are Asynchronous Sequential RACOS  (ASRacos) method and parallel pareto optimization for subset selection method (PPOSS, IJCAI'16)
 
-[A Generic Process to Use ZOOjl](https://github.com/eyounx/ZOOjl/wiki/A-Generic-Process-to-Use-ZOOjl)
+**Documents:** [Wiki of Distributed ZOOpt](https://github.com/eyounx/ZOOpt/wiki/Tutorial-of-Distributed-ZOOpt)
 
-[Commonly Used Parameter Setting](https://github.com/eyounx/ZOOjl/wiki/Commonly-Used-Parameter-Setting)
+**Single-thread version:** [ZOOpt](https://github.com/eyounx/ZOOpt)
 
-[Use ZOOjl to Solve a Subset Selection Problem](https://github.com/eyounx/ZOOjl/wiki/Use-ZOOjl-to-Solve-a-Subset-Selection-Problem)
+**Server part of Distributed ZOOpt**: [ZOOsrv](https://github.com/eyounx/ZOOsrv)
+
+## Installation
+
+If you have not done so already, [download and install Julia](http://julialang.org/downloads/) (Any version starting with 0.6 should be fine)
+
+To install ZOOclient, start Julia and run:
+
+```julia
+Pkg.add("ZOOclient")
+```
+
+This will download ZOOclient and all of its dependencies.
+
+## Release 0.1
+
+* Include the asynchronous version of the general optimization method Sequential RACOS (AAAI'17)
+* Include the Parallel Pareto Optimization for Subset Selection  method (PPOSS, IJCAI'16)
